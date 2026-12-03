@@ -3,7 +3,7 @@ import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { useEffect } from "react";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { SimpleLanguageProvider } from "@/contexts/SimpleLanguageContext";
 import { CartProvider } from "@/contexts/CartContext";
 import ScrollToTop from "./components/ScrollToTop";
@@ -15,7 +15,6 @@ import Price from "./pages/Price";
 import Technology from "./pages/Technology";
 import About from "./pages/About";
 import Contact from "./pages/Contact";
-import ContactSales from "./pages/ContactSales";
 import CostEstimator from "./pages/CostEstimator";
 import BestPractices from "./pages/BestPractices";
 import Careers from "./pages/Careers";
@@ -62,7 +61,8 @@ const App = () => (
                   <Route path="/technology" element={<Technology />} />
                   <Route path="/about" element={<About />} />
                   <Route path="/contact" element={<Contact />} />
-                  <Route path="/contact-sales" element={<ContactSales />} />
+                  {/* Một form liên hệ duy nhất — đường cũ chuyển về /contact. */}
+                  <Route path="/contact-sales" element={<Navigate to="/contact" replace />} />
                   <Route path="/cost-estimator" element={<CostEstimator />} />
                   <Route path="/best-practices" element={<BestPractices />} />
                   <Route path="/careers" element={<Careers />} />
