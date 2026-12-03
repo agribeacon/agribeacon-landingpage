@@ -1,4 +1,4 @@
-import { envFooter } from "./_env";
+import { envFooter } from "./_env.js";
 
 type OrderItem = {
   name?: string;
