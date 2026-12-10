@@ -1,6 +1,6 @@
 // Form liên hệ (/contact) → CẢ HAI nơi: CRM AgriBeacon và Discord. Hàm server này giữ khoá; trình
 // duyệt không bao giờ gọi thẳng CRM. CRM nhận được là một dòng ở hàng chờ "Lead tự về chờ duyệt",
-// kênh Website — đội sale duyệt và liên hệ lại.
+// kênh Website Agribeacon (cửa lead chung `/integrations/leads`) — đội sale duyệt và liên hệ lại.
 //
 // Ít nhất một nơi nhận được thì báo khách đã gửi: lead đã có chỗ giữ, bắt khách gửi lại chỉ đẻ dòng
 // trùng (CRM không khử trùng). CRM gửi trước để tin Discord nói rõ khi CRM chưa nhận — lead đó sale
@@ -85,6 +85,27 @@ const clean = (value: unknown, max: number): string | null => {
   return trimmed || null;
 };
 
+// Hình body của cửa lead chung `POST /integrations/leads`: kênh, người liên hệ, thông tin trang trại
+// (`farm`), ngữ cảnh nút khách bấm (`website`). Diện tích ROI là số ha → chữ `"4 ha"`; ô quy mô khách gõ
+// thắng nếu có cả hai.
+const toCrmBody = (lead: Lead) => ({
+  channel: "website",
+  name: lead.name,
+  phone: lead.phone,
+  email: lead.email,
+  message: lead.message,
+  farm: {
+    crop: lead.crop,
+    size: lead.farmSize ?? (lead.area ? `${lead.area} ha` : null),
+  },
+  website: {
+    need: lead.need,
+    from: lead.from,
+    device: lead.device,
+    plan: lead.plan,
+  },
+});
+
 const sendToCrm = async (lead: Lead): Promise<boolean> => {
   const apiUrl = process.env.CRM_API_URL;
   const apiKey = process.env.CRM_API_KEY;
@@ -94,10 +115,10 @@ const sendToCrm = async (lead: Lead): Promise<boolean> => {
   }
 
   try {
-    const response = await fetch(`${apiUrl.replace(/\/+$/, "")}/integrations/website-leads`, {
+    const response = await fetch(`${apiUrl.replace(/\/+$/, "")}/integrations/leads`, {
       method: "POST",
       headers: { "Content-Type": "application/json", "X-Api-Key": apiKey },
-      body: JSON.stringify(lead),
+      body: JSON.stringify(toCrmBody(lead)),
       signal: AbortSignal.timeout(TIMEOUT_MS),
     });
     if (!response.ok) console.error("CRM rejected website lead:", response.status);
