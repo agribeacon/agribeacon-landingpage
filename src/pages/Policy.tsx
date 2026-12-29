@@ -14,7 +14,7 @@ export default function Policy({ id }: { id: PolicyId }) {
       {ui.languageNote && <p lang={language} className="mb-4 text-sm text-muted-foreground">{ui.languageNote}</p>}
       {lastUpdated && (
         <p className="mb-3 text-sm text-muted-foreground">
-          Cập nhật lần cuối: <time dateTime={lastUpdated}>{new Intl.DateTimeFormat('vi-VN', { dateStyle: 'short', timeZone: 'UTC' }).format(new Date(lastUpdated))}</time>
+          Cập nhật lần cuối: <time dateTime={lastUpdated}>{new Intl.DateTimeFormat('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric', timeZone: 'UTC' }).format(new Date(lastUpdated))}</time>
         </p>
       )}
       {intro && <p className="leading-relaxed">{intro}</p>}
@@ -26,15 +26,19 @@ export default function Policy({ id }: { id: PolicyId }) {
         </section>
       ))}
       {showCompany && (
-        <address className="mt-8 space-y-2 rounded-lg border border-border p-5 not-italic">
-          <p className="font-semibold">{company.name}</p>
-          <p>{company.address}</p>
-          <p className="flex flex-wrap gap-x-4 gap-y-1">
-            {company.phones.map(({ href, label }) => <a key={href} href={href} className="underline">{label}</a>)}
-            <a href={`mailto:${company.email}`} className="underline">{company.email}</a>
-            <Link to="/contact" className="underline">Liên hệ</Link>
-          </p>
-        </address>
+        <section className="mt-7">
+          <h2 className="mb-2 text-xl font-semibold">Liên hệ</h2>
+          <address className="space-y-2 rounded-lg border border-border p-5 not-italic">
+            <p><span className="font-semibold">Đơn vị:</span> {company.name}</p>
+            <p><span className="font-semibold">Địa chỉ:</span> {company.address}</p>
+            <p className="flex flex-wrap gap-x-3 gap-y-1">
+              <span className="font-semibold">Điện thoại:</span>
+              {company.phones.map(({ href, label }) => <a key={href} href={href} className="underline">{label}</a>)}
+            </p>
+            <p><span className="font-semibold">Email:</span> <a href={`mailto:${company.email}`} className="underline">{company.email}</a></p>
+            <p><Link to="/contact" className="underline">Gửi biểu mẫu liên hệ</Link></p>
+          </address>
+        </section>
       )}
       <div className="mt-6 flex flex-wrap gap-x-5 gap-y-2">
         {(id === 'pricing' || id === 'supply') && <Link to="/price" className="underline">Bảng giá</Link>}
