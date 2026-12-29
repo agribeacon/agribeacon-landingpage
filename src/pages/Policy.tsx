@@ -6,12 +6,17 @@ import { policyContent } from '@/lib/policyContent.vi';
 export default function Policy({ id }: { id: PolicyId }) {
   const { language } = useSimpleLanguage();
   const ui = legalUi[language];
-  const { intro, sections, related, showCompany } = policyContent[id];
+  const { intro, sections, related, showCompany, lastUpdated } = policyContent[id];
 
   return (
     <main className="mx-auto max-w-3xl px-4 py-12 sm:px-6" lang="vi">
       <h1 className="mb-5 text-3xl font-bold sm:text-4xl">{legalUi.vi[id]}</h1>
       {ui.languageNote && <p lang={language} className="mb-4 text-sm text-muted-foreground">{ui.languageNote}</p>}
+      {lastUpdated && (
+        <p className="mb-3 text-sm text-muted-foreground">
+          Cập nhật lần cuối: <time dateTime={lastUpdated}>{new Intl.DateTimeFormat('vi-VN', { dateStyle: 'short', timeZone: 'UTC' }).format(new Date(lastUpdated))}</time>
+        </p>
+      )}
       {intro && <p className="leading-relaxed">{intro}</p>}
       {sections.map(({ heading, text, items }) => (
         <section key={heading} className="mt-7">

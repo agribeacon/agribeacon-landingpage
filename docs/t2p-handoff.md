@@ -1,8 +1,8 @@
 # T2P — hồ sơ thông báo website và ứng dụng
 
-**Chưa gửi T2P, chưa đăng production.** Nội dung tiếng Việt của các trang nằm trong `src/lib/policyContent.vi.ts`. Chính sách có các cách diễn đạt tạm không hứa thời hạn chưa được duyệt; chúng không thay cho việc AgriBeacon chốt các mục dưới đây.
+**Landing đã đăng production ngày 29/12/2026 (giờ Việt Nam); chưa gửi T2P.** Nội dung tiếng Việt của các trang nằm trong `src/lib/policyContent.vi.ts`. Các trang không nêu thời hạn chưa có căn cứ; AgriBeacon vẫn cần xác nhận các mục dưới đây trước khi nộp hồ sơ.
 
-| Trang | URL production dự kiến (chỉ gửi sau khi kiểm tra bản đã đăng) |
+| Trang | URL production đã kiểm tra |
 | --- | --- |
 | Bảo mật website | https://www.agribeacon.tech/chinh-sach-bao-mat |
 | Khiếu nại | https://www.agribeacon.tech/giai-quyet-khieu-nai |
