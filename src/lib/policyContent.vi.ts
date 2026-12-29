@@ -1,7 +1,7 @@
 import { company, policyPaths, type PolicyId } from './legal';
 
 type Section = { heading: string; text?: string; items?: readonly string[] };
-type Policy = { intro?: string; sections: readonly Section[]; related?: readonly PolicyId[]; showCompany?: boolean };
+type Policy = { intro?: string; sections: readonly Section[]; related?: readonly PolicyId[]; showCompany?: boolean; lastUpdated?: string };
 
 // Vietnamese is the source language for the filing. See docs/t2p-handoff.md before release.
 export const policyContent: Record<PolicyId, Policy> = {
@@ -68,6 +68,7 @@ export const policyContent: Record<PolicyId, Policy> = {
     ],
   },
   appPrivacy: {
+    lastUpdated: '2026-12-29',
     intro: `Chính sách này giải thích cách Sutagrow - Agribeacon thu thập, sử dụng và bảo vệ thông tin. Ứng dụng do ${company.name} quản lý.`,
     sections: [
       { heading: 'Thông tin thu thập', items: ['Họ tên, số điện thoại và email tài khoản.', 'Dữ liệu nông trại do người dùng nhập: tên, diện tích, vị trí, nhật ký công việc, vật tư và chi phí.', 'Thông tin nhân công do người dùng nhập: tên, số điện thoại và lịch sử làm việc. Hãy thông báo và lấy sự đồng ý của nhân công trước khi nhập.', 'Dữ liệu từ cảm biến và thiết bị kết nối với tài khoản.', 'Câu hỏi gửi Trợ lý AI Tiểu Thần Nông và dữ liệu sử dụng ứng dụng.'] },

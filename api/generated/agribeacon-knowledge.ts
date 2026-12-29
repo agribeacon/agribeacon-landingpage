@@ -936,7 +936,7 @@ export const AGRIBEACON_KNOWLEDGE = [
     "id": "src-pages-policy-tsx-1",
     "source": "src/pages/Policy.tsx",
     "title": "pages Policy",
-    "text": "const intro sections related showCompany = policyContent id\nsections.map heading text items =>"
+    "text": "const intro sections related showCompany lastUpdated = policyContent id\nvi-VN | short | Cập nhật lần cuối: new Intl.DateTimeFormat 'vi-VN' dateStyle: 'short' timeZone: 'UTC' .format new Date lastUpdated\nsections.map heading text items =>"
   },
   {
     "id": "src-pages-price-tsx-1",
