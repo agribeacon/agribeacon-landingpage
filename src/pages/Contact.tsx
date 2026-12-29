@@ -4,6 +4,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Mail, MapPin, Phone, Send } from "lucide-react";
+import { company, legalUi } from '@/lib/legal';
 import { useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { useToast } from "@/hooks/use-toast";
@@ -16,7 +17,7 @@ const CONTEXT_PARAMS = ["need", "from", "crop", "area", "device", "plan"] as con
 
 const Contact = () => {
   const { toast } = useToast();
-  const { t } = useSimpleLanguage();
+  const { t, language } = useSimpleLanguage();
   const [searchParams] = useSearchParams();
   const [formData, setFormData] = useState({
     name: "",
@@ -215,11 +216,10 @@ const Contact = () => {
                   </div>
                   <div>
                     <h3 className="font-bold mb-1">{t('contact.info.location')}</h3>
-                    <p className="text-muted-foreground">
-                      KĐT Geleximco, Hoài Đức
-                      <br />
-                      Hà Nội, Việt Nam
-                    </p>
+                    <p className="font-semibold">{company.name}</p>
+                    <p className="text-muted-foreground">{company.address}</p>
+                    <p className="text-sm text-muted-foreground">{legalUi[language].taxId}: {company.taxId}</p>
+                    <p className="text-sm text-muted-foreground">{legalUi[language].representative}: {company.representative} – {legalUi[language].director}</p>
                   </div>
                 </div>
               </CardContent>

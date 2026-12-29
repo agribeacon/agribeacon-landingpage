@@ -10,6 +10,7 @@ const SOURCES = [
   "src/components/PricingCalculator.tsx",
   "src/components/ProductDetailModal.tsx",
   "src/contexts/SimpleLanguageContext.tsx",
+  "src/lib/legal.ts",
 ];
 
 const EXCLUDED_DIRS = new Set(["ui"]);
@@ -63,8 +64,10 @@ const extractQuotedStrings = (line) => {
 
 const extractTranslationLines = (content) => {
   const lines = [];
+  // The live pricing page no longer reads these legacy FAQ arrays.
+  const current = content.replace(/^    'faq\.items': \[[\s\S]*?^    \],\r?\n/gm, '');
 
-  for (const raw of content.split(/\r?\n/)) {
+  for (const raw of current.split(/\r?\n/)) {
     const trimmed = raw.trim();
     if (!trimmed || trimmed.startsWith("//")) continue;
 
