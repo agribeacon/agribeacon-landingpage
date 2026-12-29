@@ -8,6 +8,7 @@
     "dev": "vite",
     "build": "npm run build:knowledge && vite build",
     "build:dev": "npm run build:knowledge && vite build --mode development",
+    "build:api": "esbuild server/index.ts --bundle --platform=node --target=node22 --format=cjs --outfile=dist-ssr/api.cjs",
     "lint": "eslint .",
     "preview": "vite preview"
   },

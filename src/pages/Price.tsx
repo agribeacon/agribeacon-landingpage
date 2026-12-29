@@ -1,5 +1,6 @@
 import { useMemo, useState, useRef, useEffect, type ReactElement } from "react";
 import { Link } from "react-router-dom";
+import { legalUi } from '@/lib/legal';
 import { useSimpleLanguage } from "@/contexts/SimpleLanguageContext";
 import { useCart } from "@/contexts/CartContext";
 import { Check, Plane, Droplets, Radio, Bot, BarChart3, TreePine, Sprout, MapPinned, Building2, Crown, ShoppingCart, Info, Loader2, Star, MessageCircle, Phone, Smartphone, ShieldCheck, Plug, Award, Headphones, ChevronLeft, ChevronRight, ChevronDown, Layers, Wrench, ArrowRight, type LucideIcon } from "lucide-react";
@@ -490,7 +491,8 @@ const Price = () => {
   const activeHwGroup = hwGroups.find((g) => g.id === hwTab) || hwGroups[0];
 
   // ---- FAQ (từ catalog) ----
-  const faqArray: Array<{ q: string; a: string }> = useMemo(() => catalog?.config?.faq || [], [catalog]);
+  // Keep FAQs independent of legacy catalog FAQ copy; displayed prices come from the current catalog above.
+  const { faq: faqArray, vat } = legalUi[language];
 
   // ---- Hero / CTA ----
   const hero = catalog?.config?.hero;
@@ -801,7 +803,8 @@ const Price = () => {
         <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-foreground mb-4 max-w-3xl mx-auto leading-tight">
           {hero?.title || (<>{t("hero.titleStart")}<span className="text-primary">{t("hero.titleHighlight")}</span></>)}
         </h1>
-        <p className="text-lg text-muted-foreground max-w-2xl mx-auto mb-10">{hero?.subtitle || t("hero.subtitle")}</p>
+        <p className="text-lg text-muted-foreground max-w-2xl mx-auto mb-3">{hero?.subtitle || t("hero.subtitle")}</p>
+        <p className="text-sm font-medium text-muted-foreground mb-10">{vat}</p>
 
         <div className="inline-flex items-center gap-1 bg-muted rounded-full p-1">
           {terms.map((term) => (

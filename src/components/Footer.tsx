@@ -6,11 +6,14 @@ import appStoreBadge from "@/assets/badge-appstore.svg";
 import googlePlayBadge from "@/assets/badge-googleplay.png";
 import { useSimpleLanguage } from "@/contexts/SimpleLanguageContext";
 
-const APP_STORE_URL = "https://apps.apple.com/us/app/agribeacon-farm-management/id6754689259?l=vi";
+import { company, legalUi, policyPaths, websitePolicies } from '@/lib/legal';
+
+const APP_STORE_URL = "https://apps.apple.com/vn/app/sutagrow-agribeacon/id6754689259";
 const GOOGLE_PLAY_URL = "https://play.google.com/store/apps/details?id=com.farmmanagement.mobile";
 
 const Footer = () => {
-  const { t } = useSimpleLanguage();
+  const { t, language } = useSimpleLanguage();
+  const ui = legalUi[language];
 
   const stores = [
     { name: "App Store", url: APP_STORE_URL, badge: appStoreBadge, badgeClass: "h-11 w-auto" },
@@ -30,26 +33,24 @@ const Footer = () => {
               {t('footer.tagline')}
             </p>
             <div className="flex flex-col gap-2 text-sm text-muted-foreground">
+              <p className="font-semibold text-foreground">{company.name}</p>
+              <p>{ui.taxId}: {company.taxId}</p>
+              <p>{ui.representative}: {company.representative} – {ui.director}</p>
               <div className="flex items-center gap-2">
                 <Mail className="h-4 w-4" />
-                <a href="mailto:info@agribeacon.tech" className="hover:text-primary transition-colors">
-                  info@agribeacon.tech
+                <a href={`mailto:${company.email}`} className="hover:text-primary transition-colors">
+                  {company.email}
                 </a>
               </div>
               <div className="flex items-center gap-2">
                 <Phone className="h-4 w-4 flex-none" />
                 <div className="flex flex-col">
-                  <a href="tel:+84962709987" className="hover:text-primary transition-colors">
-                    +84 962 709 987
-                  </a>
-                  <a href="tel:+84964898597" className="hover:text-primary transition-colors">
-                    +84 964 898 597
-                  </a>
+                  {company.phones.map(({ href, label }) => <a key={href} href={href} className="hover:text-primary transition-colors">{label}</a>)}
                 </div>
               </div>
               <div className="flex items-center gap-2">
-                <MapPin className="h-4 w-4" />
-                <span>KĐT Geleximco, Hoài Đức, Hà Nội, Việt Nam</span>
+                <MapPin className="h-4 w-4 flex-none" />
+                <span>{company.address}</span>
               </div>
             </div>
           </div>
@@ -96,6 +97,9 @@ const Footer = () => {
             <Link to="/price" className="hover:text-primary transition-colors">{t('nav.pricing')}</Link>
             <Link to="/contact" className="hover:text-primary transition-colors">{t('nav.about.contact')}</Link>
           </div>
+          <nav aria-label={ui.title} className="mb-4 flex flex-wrap justify-center gap-x-6 gap-y-2">
+            {websitePolicies.map((id) => <Link key={id} to={policyPaths[id]} className="underline hover:text-primary">{ui[id]}</Link>)}
+          </nav>
           <p>{t('footer.copyright').replace('© 2024 AgriBeacon. ', '')} {t('footer.builtFor')}</p>
         </div>
       </div>

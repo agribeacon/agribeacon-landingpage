@@ -3,7 +3,7 @@ import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { useEffect } from "react";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { SimpleLanguageProvider } from "@/contexts/SimpleLanguageContext";
 import { CartProvider } from "@/contexts/CartContext";
 import ScrollToTop from "./components/ScrollToTop";
@@ -15,7 +15,6 @@ import Price from "./pages/Price";
 import Technology from "./pages/Technology";
 import About from "./pages/About";
 import Contact from "./pages/Contact";
-import ContactSales from "./pages/ContactSales";
 import CostEstimator from "./pages/CostEstimator";
 import BestPractices from "./pages/BestPractices";
 import Careers from "./pages/Careers";
@@ -33,6 +32,9 @@ import ResourceManagement from "./pages/ResourceManagement";
 import Traceability from "./pages/Traceability";
 import Help from "./pages/Help";
 import NotFound from "./pages/NotFound";
+import Policy from "./pages/Policy";
+import { policyPaths, websitePolicies } from "./lib/legal";
+import { legacyPolicyPaths } from "./lib/policyContent.vi";
 
 const queryClient = new QueryClient();
 
@@ -62,12 +64,19 @@ const App = () => (
                   <Route path="/technology" element={<Technology />} />
                   <Route path="/about" element={<About />} />
                   <Route path="/contact" element={<Contact />} />
-                  <Route path="/contact-sales" element={<ContactSales />} />
+                  {/* Một form liên hệ duy nhất — đường cũ chuyển về /contact. */}
+                  <Route path="/contact-sales" element={<Navigate to="/contact" replace />} />
                   <Route path="/cost-estimator" element={<CostEstimator />} />
                   <Route path="/best-practices" element={<BestPractices />} />
                   <Route path="/careers" element={<Careers />} />
                   <Route path="/careers/:position" element={<JobDetail />} />
                   <Route path="/cart" element={<Cart />} />
+                  {[...websitePolicies, 'appPrivacy' as const].map((id) => (
+                    <Route key={id} path={policyPaths[id]} element={<Policy id={id} />} />
+                  ))}
+                  {Object.entries(legacyPolicyPaths).map(([path, to]) => (
+                    <Route key={path} path={path} element={<Navigate to={to} replace />} />
+                  ))}
                   <Route path="/products/farm-os" element={<FarmOS />} />
                   <Route path="/products/uav" element={<UAV />} />
                   <Route path="/products/robot" element={<Robot />} />
@@ -80,7 +89,7 @@ const App = () => (
                   <Route path="/ai/traceability" element={<Traceability />} />
                 </Route>
 
-                {/* Help Center — khung riêng, không có navbar/footer landing */}
+                {/* Help Center — header riêng, dùng chung footer */}
                 <Route element={<HelpLayout />}>
                   <Route path="/help" element={<Help />} />
                   <Route path="/help/:categorySlug" element={<Help />} />
@@ -89,7 +98,9 @@ const App = () => (
 
                 <Route path="/brochure" element={<BrochureRedirect />} />
                 {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-                <Route path="*" element={<NotFound />} />
+                <Route element={<LandingLayout />}>
+                  <Route path="*" element={<NotFound />} />
+                </Route>
               </Routes>
           </BrowserRouter>
         </TooltipProvider>

@@ -12,6 +12,11 @@ type VercelResponse = {
 };
 
 export default async function handler(_req: unknown, res: VercelResponse) {
+  // VPS phục vụ thẳng file video, không cần khoá AWS.
+  if (process.env.HERO_VIDEO_URL) {
+    return res.status(200).json({ url: process.env.HERO_VIDEO_URL });
+  }
+
   try {
     const client = new S3Client({
       region: REGION,
