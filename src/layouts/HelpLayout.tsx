@@ -1,11 +1,14 @@
 import { Outlet } from "react-router-dom";
 import HelpHeader from "@/components/help/HelpHeader";
 
-// Khung riêng cho Help Center: chỉ có header tối giản, không navbar/footer landing.
+import Footer from '@/components/Footer';
+
+// Help keeps its own header and shares the site-wide policy footer.
 const HelpLayout = () => (
   <>
     <HelpHeader />
     <Outlet />
+    <Footer />
   </>
 );
 

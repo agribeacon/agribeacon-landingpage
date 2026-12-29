@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { legalUi, policyPaths } from '@/lib/legal';
 import { useSimpleLanguage } from "@/contexts/SimpleLanguageContext";
 import { useCart } from "@/contexts/CartContext";
 import { useToast } from "@/hooks/use-toast";
@@ -37,7 +38,16 @@ const getItemIcon = (item: { type: string; metadata?: { key?: string } }): Lucid
 
 const Cart = () => {
   const navigate = useNavigate();
-  const { t } = useSimpleLanguage();
+  const { t, language } = useSimpleLanguage();
+  const ui = legalUi[language];
+  const quoteNotice = (
+    <p className="text-sm text-muted-foreground">
+      {ui.quoteLead}{' '}
+      <a className="underline" href={policyPaths.supply} target="_blank" rel="noopener noreferrer">{ui.supply}</a>{' '}
+      {ui.quoteAnd}{' '}
+      <a className="underline" href={policyPaths.refunds} target="_blank" rel="noopener noreferrer">{ui.quoteRefunds}</a>.
+    </p>
+  );
   const { items, removeItem, updateQuantity, clearCart } = useCart();
   const [modalOpen, setModalOpen] = useState(false);
   const [name, setName] = useState("");
@@ -213,6 +223,7 @@ const Cart = () => {
               {t("cart.checkout")}
             </Button>
           </div>
+          {quoteNotice}
         </div>
       </div>
 
@@ -244,6 +255,7 @@ const Cart = () => {
               />
             </div>
           </div>
+          {quoteNotice}
           <DialogFooter>
             <Button variant="outline" onClick={() => setModalOpen(false)} disabled={sending}>
               Hủy

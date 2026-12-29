@@ -32,6 +32,9 @@ import ResourceManagement from "./pages/ResourceManagement";
 import Traceability from "./pages/Traceability";
 import Help from "./pages/Help";
 import NotFound from "./pages/NotFound";
+import Policy from "./pages/Policy";
+import { policyPaths, websitePolicies } from "./lib/legal";
+import { legacyPolicyPaths } from "./lib/policyContent.vi";
 
 const queryClient = new QueryClient();
 
@@ -68,6 +71,12 @@ const App = () => (
                   <Route path="/careers" element={<Careers />} />
                   <Route path="/careers/:position" element={<JobDetail />} />
                   <Route path="/cart" element={<Cart />} />
+                  {[...websitePolicies, 'appPrivacy' as const].map((id) => (
+                    <Route key={id} path={policyPaths[id]} element={<Policy id={id} />} />
+                  ))}
+                  {Object.entries(legacyPolicyPaths).map(([path, to]) => (
+                    <Route key={path} path={path} element={<Navigate to={to} replace />} />
+                  ))}
                   <Route path="/products/farm-os" element={<FarmOS />} />
                   <Route path="/products/uav" element={<UAV />} />
                   <Route path="/products/robot" element={<Robot />} />
@@ -80,7 +89,7 @@ const App = () => (
                   <Route path="/ai/traceability" element={<Traceability />} />
                 </Route>
 
-                {/* Help Center — khung riêng, không có navbar/footer landing */}
+                {/* Help Center — header riêng, dùng chung footer */}
                 <Route element={<HelpLayout />}>
                   <Route path="/help" element={<Help />} />
                   <Route path="/help/:categorySlug" element={<Help />} />
@@ -89,7 +98,9 @@ const App = () => (
 
                 <Route path="/brochure" element={<BrochureRedirect />} />
                 {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-                <Route path="*" element={<NotFound />} />
+                <Route element={<LandingLayout />}>
+                  <Route path="*" element={<NotFound />} />
+                </Route>
               </Routes>
           </BrowserRouter>
         </TooltipProvider>
